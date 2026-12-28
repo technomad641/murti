@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    # The unit tests are headless (no mic, no network, no macOS APIs),
+    # so they run on Linux without the heavy speech-model dependencies.
+    name: Unit tests (Python 3.12)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test dependencies
+        run: pip install pytest numpy soundfile indic-transliteration
+
+      - name: Run the test suite
+        run: python -m pytest -q tests
+
+      - name: Byte-compile the package
+        run: python -m compileall -q murti

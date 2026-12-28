@@ -16,3 +16,6 @@ demo/*.log
 
 # archify build scratch
 .archify/
+
+# local run logs
+*.log
